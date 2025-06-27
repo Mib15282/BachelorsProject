@@ -12,7 +12,7 @@
   border-bottom: 1px solid #f3c1c1;
 }
 
-/* Logo pe stânga */
+
 .home-link {
   display: flex;
   align-items: center;
@@ -27,12 +27,11 @@
   transform: scale(1.1);
 }
 
-/* Titlul centrat */
 .title {
   flex: 1;
   text-align: center;
   font-size: 1.5rem;
   font-weight: bold;
   color: #5a3550;
-  margin-right: 2.5rem; /* ca să nu fie împins de logo */
+  margin-right: 2.5rem; 
 }

@@ -13,7 +13,6 @@ export class InviteService {
   currentInvite: InvitationData = this.emptyInvite();
   savedInvites:  InvitationData[] = [];
 
-  /* ─────────────── LISTA ─────────────── */
   list$(): Observable<InvitationData[]> {
     return this.http.get<InvitationData[]>(this.baseUrl).pipe(
       tap(invites => {
@@ -23,10 +22,8 @@ export class InviteService {
     );
   }
 
-  /* ─────────────── CREATE ─────────────── */
   save(invite: InvitationData): Observable<InvitationData> {
 
-    /** elimină orice urmă de id înainte de POST */
     const { id, ...rest } = invite;
     const payload = {
       ...rest,
@@ -41,14 +38,12 @@ export class InviteService {
     );
   }
 
-  /* ─────────────── READ ONE ─────────────── */
   get(id: number) {
     return this.http.get<InvitationData>(`${this.baseUrl}/${id}`).pipe(
       tap(inv => (inv.eventDate = new Date(inv.eventDate)))
     );
   }
 
-  /* ─────────────── UPDATE ─────────────── */
   update(invite: InvitationData) {
     const payload = {
       ...invite,
@@ -64,7 +59,6 @@ export class InviteService {
     );
   }
 
-  /* ─────────────── DELETE ─────────────── */
   delete(id: number) {
     return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
       tap(() => this.savedInvites =
@@ -72,7 +66,7 @@ export class InviteService {
     );
   }
 
-  /* ─────────────── UTILS ─────────────── */
+
   resetCurrent() { this.currentInvite = this.emptyInvite(); }
 
   private emptyInvite(): InvitationData {
@@ -81,7 +75,7 @@ export class InviteService {
       templateUrl: '',
       text: '',
       eventDate: new Date()
-      // ❌ fără id
+      
     };
   }
 

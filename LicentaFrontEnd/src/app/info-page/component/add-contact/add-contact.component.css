@@ -1,10 +1,8 @@
-/* ════════════════════════════════════ */
-/*            FORM INVITAȚI            */
-/* ════════════════════════════════════ */
+
 .userData {
   margin-top: 5em;
   width: 60%;
-  display: inline-block;       /* rămâne în flow la stânga */
+  display: inline-block;      
   vertical-align: top;
 }
 
@@ -41,12 +39,9 @@
 }
 .addUserDataButton:hover { background: #c98989; }
 
-/* ════════════════════════════════════ */
-/*           LISTĂ CONTACTE             */
-/* ════════════════════════════════════ */
 .previousContacts {
   list-style: none;
-  max-height: 200px;           /*  ≈ 5 contacte  */
+  max-height: 200px;           
   overflow-y: auto;
   margin-top: 1em;
   padding-right: 0.5em;
@@ -90,16 +85,16 @@
 
 
 .timePick {
-  position: absolute;       /* fixat pe ecran */
-  top: 6rem;             /* distanță față de top – ajustează dacă ai navbar */
-  right: 2rem;           /* margine dreapta */
+  position: absolute;      
+  top: 6rem;             
+  right: 2rem;          
   width: 320px;
   background: #fffdfd;
   border: 1px solid #e6c6c6;
   border-radius: 14px;
   padding: 1.25rem 1.5rem;
   box-shadow: 0 4px 12px rgba(0,0,0,.08);
-  z-index: 1000;         /* peste conţinut normal */
+  z-index: 1000;         
   font-family: 'Segoe UI', sans-serif;
 }
 
@@ -147,7 +142,7 @@
 @media (max-width: 768px) {
   .userData { width: 100%; }
   .timePick {
-    position: static;     /* scapă de fixed pe mobil */
+    position: static;    
     width: 100%;
     margin-top: 2rem;
   }

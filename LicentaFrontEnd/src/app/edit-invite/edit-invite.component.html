@@ -1,4 +1,4 @@
-<!-- edit-invite.component.html -->
+
 <div class="edit-wrapper" *ngIf="!loading">
   <form
     class="split-card"
@@ -6,13 +6,13 @@
     (ngSubmit)="save()"
     autocomplete="off"
   >
-    <!-- imagine pe jumătatea stângă -->
+    
     <img [src]="form.value.templateUrl" class="bg-img" alt="template" />
 
-    <!-- jumătatea dreaptă = formular -->
+    
     <div class="form-panel">
 
-      <!-- ═════════ 1. Date invitație ═════════ -->
+    
       <div class="form-section grow">
         <label class="lbl">Text invitație
           <input type="text" formControlName="text" class="inp" />
@@ -33,7 +33,6 @@
         </label>
       </div>
 
-      <!-- ═════════ 2. Lista contacte ═════════ -->
       <div class="form-section grow">
         <p class="section-title">Contacte</p>
 
@@ -62,7 +61,7 @@
           </li>
         </ul>
 
-        <!-- adăugare contact -->
+        
         <div class="add-row">
           <input class="inp small"
                  placeholder="Name"
@@ -76,7 +75,7 @@
         </div>
       </div>
 
-      <!-- ═════════ 3. Butoane ═════════ -->
+      
       <div class="actions">
         <button type="submit" class="btn success"
                 [disabled]="form.invalid || contacts.length === 0">
@@ -87,6 +86,6 @@
           Anulează
         </button>
       </div>
-    </div><!-- /form-panel -->
+    </div>
   </form>
 </div>

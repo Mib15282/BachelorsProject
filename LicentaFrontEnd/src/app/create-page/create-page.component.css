@@ -1,4 +1,4 @@
-/* Pagină principală: fundal și layout general */
+
 .createPage {
   display: grid;
   grid-template-areas:
@@ -13,7 +13,6 @@
 }
 
 
-/* Top bar create */
 app-top-bar-create {
   grid-area: topbar;
   background-color: #f8d7d0;
@@ -29,7 +28,6 @@ app-top-bar-create {
   z-index: 100;
 }
 
-/* Sidebar pentru template-uri */
 app-side-bar-create {
   grid-area: sidebar;
   background: #f8d7d0;
@@ -38,7 +36,7 @@ app-side-bar-create {
   box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
 }
 
-/* Conținutul principal (editorul de invitație) */
+
 app-invite-edit {
   grid-area: content;
   display: flex;
@@ -48,7 +46,6 @@ app-invite-edit {
   overflow: auto;
 }
 
-/* Preview-ul imaginii invitației */
 app-invite-edit .fullTemplate {
   max-width: 100%;
   max-height: 90vh;

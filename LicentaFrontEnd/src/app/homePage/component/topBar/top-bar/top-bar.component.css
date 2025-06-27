@@ -9,7 +9,6 @@
     padding-top: 10px;
     padding-bottom: 10px;
     
-    /*Scrisul din top-bar nu toata bara*/
 }
 .button{
     color:black;
@@ -20,7 +19,7 @@
     margin-right: 2em;
     display: block;
     text-emphasis-style: none;
-    /*butonMainPage->Create_Page*/
+    
 }
 
 .button:hover{
