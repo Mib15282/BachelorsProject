@@ -1,0 +1,92 @@
+<!-- edit-invite.component.html -->
+<div class="edit-wrapper" *ngIf="!loading">
+  <form
+    class="split-card"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    autocomplete="off"
+  >
+    <!-- imagine pe jumătatea stângă -->
+    <img [src]="form.value.templateUrl" class="bg-img" alt="template" />
+
+    <!-- jumătatea dreaptă = formular -->
+    <div class="form-panel">
+
+      <!-- ═════════ 1. Date invitație ═════════ -->
+      <div class="form-section grow">
+        <label class="lbl">Text invitație
+          <input type="text" formControlName="text" class="inp" />
+        </label>
+
+       <label class="block">
+        <span class="label">Alege template-ul</span>
+        <select class="input full" formControlName="templateUrl">
+        <option *ngFor="let t of templates" [value]="t">{{ t }}</option>
+        </select>
+       </label>
+
+        <label class="lbl">Data eveniment
+          <input type="date" formControlName="eventDate" class="inp" />
+        </label>
+        <label class="lbl">Ora eveniment
+        <input type="time" [(ngModel)]="eventTime" [ngModelOptions]="{standalone:true}" class="inp" />
+        </label>
+      </div>
+
+      <!-- ═════════ 2. Lista contacte ═════════ -->
+      <div class="form-section grow">
+        <p class="section-title">Contacte</p>
+
+        <ul class="contact-list">
+          <li *ngFor="let c of contacts; index as i">
+
+            <ng-container *ngIf="editingIndex !== i; else editTmpl">
+              <span class="c-name">{{ c.name }}</span>
+              <span class="c-email">{{ c.email }}</span>
+
+              <button type="button" class="btn mini" (click)="startEdit(i)">✎</button>
+              <button type="button" class="btn mini danger" (click)="deleteContact(i)">✖</button>
+            </ng-container>
+
+            <!-- mod edit -->
+            <ng-template #editTmpl>
+              <input class="inp small"
+                     [(ngModel)]="editName"
+                     [ngModelOptions]="{standalone:true}">
+              <input class="inp small"
+                     [(ngModel)]="editEmail"
+                     [ngModelOptions]="{standalone:true}">
+              <button type="button" class="btn mini success" (click)="saveEdit()">✔</button>
+              <button type="button" class="btn mini" (click)="cancelEdit()">↺</button>
+            </ng-template>
+          </li>
+        </ul>
+
+        <!-- adăugare contact -->
+        <div class="add-row">
+          <input class="inp small"
+                 placeholder="Name"
+                 [(ngModel)]="addName"
+                 [ngModelOptions]="{standalone:true}">
+          <input class="inp small"
+                 placeholder="Email"
+                 [(ngModel)]="addEmail"
+                 [ngModelOptions]="{standalone:true}">
+          <button type="button" class="btn success" (click)="addContact()">Add</button>
+        </div>
+      </div>
+
+      <!-- ═════════ 3. Butoane ═════════ -->
+      <div class="actions">
+        <button type="submit" class="btn success"
+                [disabled]="form.invalid || contacts.length === 0">
+          Salvează
+        </button>
+        <button type="button" class="btn"
+                (click)="router.navigateByUrl('/')">
+          Anulează
+        </button>
+      </div>
+    </div><!-- /form-panel -->
+  </form>
+</div>

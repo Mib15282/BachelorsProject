@@ -1,0 +1,13 @@
+<div class="canvas">
+    <div class="displayTemplate">
+        <img class = "image" src = {{invitationData.templateUrl}} alt = "TestImage">
+        <form class="formClass">
+            <textarea 
+              class="invitationText"
+              name="invitationText"
+              [(ngModel)]="invitationText"
+              (blur)="saveText()"
+            ></textarea>
+        </form>
+    </div>
+</div>

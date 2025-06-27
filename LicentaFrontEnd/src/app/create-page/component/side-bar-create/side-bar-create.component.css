@@ -1,0 +1,22 @@
+.side-bar-create {
+    width: 10%;
+    position: fixed;
+    height: calc(200vh - 60px);
+    padding-top: 8%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+    box-sizing: border-box;
+}
+
+.cTemplate{
+    max-width: 5em;
+    max-height: 13em;
+}
+
+.list{
+    list-style: none;
+    position: fixed;
+
+}

@@ -1,0 +1,39 @@
+:root {
+  --peach:  #ffe6dc;
+  --border: #eac0c2;
+  --shadow: rgba(0,0,0,.08);
+}
+
+/* LISTA: doar containerul are max-height ≈ înălţimea a 5 contacte */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  max-height: 250px;        /* ≈ 5×50 px – ajustează dacă un rând e mai mare */
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+/* UN rând – fără constrângeri artificiale de height */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #f5dada;
+}
+.contact-item:last-child { border-bottom: none; }
+
+.name  { width: 140px; font-weight: 600; }
+.email { width: 220px; color: #533f3f; font-size: 0.9rem; }
+
+/* FORMULAR */
+.insertContact { display: flex; gap: 1rem; flex-wrap: wrap; }
+.input         { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 6px; }
+.addUserDataButton {
+  margin-top: 0.8rem; padding: 8px 18px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--peach); font-weight: 600;
+}
+.addUserDataButton:hover { background: #f8d1d1; }

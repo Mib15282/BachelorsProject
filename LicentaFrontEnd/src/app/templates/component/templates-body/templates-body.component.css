@@ -1,0 +1,43 @@
+.mainContainer {
+  width: 100vw;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+  box-sizing: border-box;
+  background: radial-gradient(
+    circle at top left,
+    #ffe8e6 0%,
+    #fdd6d4 35%,
+    #f7c7c9 65%,
+    #fbe6e4 100%
+  );
+}
+
+.imageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.imageList li {
+  flex-shrink: 0;
+}
+
+.card {
+  width: 190px;
+  height: 254px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid #c3c6ce;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}

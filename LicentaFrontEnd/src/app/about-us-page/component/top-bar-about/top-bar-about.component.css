@@ -1,0 +1,15 @@
+.top-bar{
+    height: 3%;
+    width: 100%;
+    color:black;
+    background-color: rgb(232, 189, 189);
+    top: 0;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.logo{
+    border-radius: 35%;
+    float: left;
+    margin-left: 0.8em;
+}

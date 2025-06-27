@@ -1,0 +1,131 @@
+.homePage {
+  display: flex;            
+  min-height: 100vh;       
+  background: linear-gradient(to bottom right, #ffd2c3, #d8f3f8);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  right: 0;
+  
+}
+
+app-side-bar-left {
+  width: 200px;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #fde6d9 0%, #fcedda 100%); 
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;       
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+app-top-bar {
+  display: block;
+  width: 100%;
+  background: #ffe6dc;
+  padding: 1rem;
+  text-align: center;
+  font-weight: bold;
+  color: #5c3d2e;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.galleryContainer {
+  flex: 1;                   
+  padding: 2rem;
+  border-left: 2px solid #f5d9c1;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(4px);
+  min-height: 100vh;         
+  box-sizing: border-box;
+}
+
+.inviteGallery {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.savedInvite {
+  flex: 0 1 280px;           
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;   
+  overflow-y: auto;          
+  padding: 2rem 0;           
+  z-index: 2000;
+}
+
+.popup-content {
+  width: 80%;
+  height: 99%;
+  max-width: 1000px;
+  max-height: calc(100vh - 4rem); 
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;          
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  position: relative;
+}
+
+.popup-overlay {
+  width: 70%;
+  max-height: 100%;          
+  overflow-y: auto;          
+  background: transparent;
+  backdrop-filter: blur(4px);
+  padding: 2rem;
+  border-radius: 12px;
+  color: #333;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  z-index: 2;
+}
+.close:hover {
+  color: #000;
+}
+.invitee-list {
+  list-style: none;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: calc(2rem * 10);   
+}
+.invitee-list li {
+  padding: .25rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: .95rem;
+}
+

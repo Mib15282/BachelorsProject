@@ -1,0 +1,19 @@
+.template-wrapper {
+  width: 100%;
+  border: 1px solid transparent;
+  padding: 1px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.template-wrapper:hover {
+  border-color: #007bff; /* albastru când faci hover */
+}
+
+.cTemplate{
+    max-width: 3em;
+    max-height: 13em;
+    pointer-events: all;
+    
+}

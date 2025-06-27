@@ -1,0 +1,51 @@
+<div class="userData">
+
+
+<ul class="previousContacts">
+  <li class="contactLI"
+      *ngFor="let contact of inviteModel.inviteList; let i = index">
+
+    
+    <ng-container *ngIf="editingIndex !== i; else editMode">
+      <div class="contact-info">
+        <span class="name">Name:&nbsp;{{ contact.name }}</span>
+        <span class="email">Email:&nbsp;{{ contact.email }}</span>
+      </div>
+
+      <button class="btn" (click)="startEdit(i)">Edit</button>
+      <button class="btn btn--danger" (click)="deleteContact(i)">Delete</button>
+    </ng-container>
+
+   
+    <ng-template #editMode>
+      <input class="input" type="text"   [(ngModel)]="editName">
+      <input class="input" type="email" [(ngModel)]="editEmail">
+      <button class="btn btn--save" (click)="saveEdit()">Save</button>
+      <button class="btn"          (click)="cancelEdit()">Cancel</button>
+    </ng-template>
+  </li>
+</ul>
+
+  <div class="insertContact">
+    <label class="label">Name:</label>
+    <input class="input" type="text" [(ngModel)]="userName">
+
+    <label class="label">Email:</label>
+    <input class="input" type="email" [(ngModel)]="userEmail">
+  </div>
+
+  <button class="addUserDataButton" (click)="addAndEmpty()">Add Contact</button>
+</div>
+
+<div class="timePick">
+  <p class="eventDate" *ngIf="isDatePicked">
+    Date of Event: {{ dateAndTime | date:'yyyy-MM-dd' }}
+  </p>
+
+  <div class="calendar">
+    <input  class="timePicker" type="date" [(ngModel)]="dateAndTime">
+    <button class="addDateButton" (click)="addEventDate()">Pick Event Date</button>
+  </div>
+
+  <button class="saveInvite" (click)="saveInvite()">Save Invite</button>
+</div>

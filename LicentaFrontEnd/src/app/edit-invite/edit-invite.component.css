@@ -1,0 +1,114 @@
+/* Centrare pe ecran */
+.edit-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* CARD container cu split vizual (stânga: imagine, dreapta: form) */
+.split-card {
+  display: flex;
+  width: 80vw;
+  height: 80vh;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  background: white;
+}
+
+/* ◀︎ Jumătatea stângă – imagine */
+.bg-img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ▶︎ Jumătatea dreaptă – formularul */
+.form-panel {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  background: rgba(255,255,255,0.9);
+}
+
+/* Secțiuni verticale (form, listă contacte, butoane) */
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-bottom: .5rem;
+}
+
+.section-title {
+  font-weight: bold;
+  margin-bottom: .4rem;
+}
+
+/* Contact list scrollable */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: calc(1.9rem * 5);
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: .4rem;
+}
+
+/* Contact row */
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .85rem;
+  padding: .3rem 0;
+  border-bottom: 1px solid #f4f4f4;
+}
+.c-name, .c-email { font-size: .8rem; }
+
+.inp {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: .3rem .6rem;
+  font-size: .85rem;
+}
+.inp.small { width: 7.5rem; }
+
+.add-row {
+  display: flex;
+  gap: .4rem;
+  margin-top: .4rem;
+}
+
+/* Butoane */
+.btn {
+  border: none;
+  padding: .4rem .7rem;
+  font-size: .75rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.btn.success { background: #28a745; color: white; }
+.btn.danger  { background: #dc3545; color: white; }
+.btn.mini    { padding: .2rem .5rem; }
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+.lbl-timeblock {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+}
+
+.lbl-timeblock .inp {
+  flex: 1 1 0;
+  min-width: 0;
+}

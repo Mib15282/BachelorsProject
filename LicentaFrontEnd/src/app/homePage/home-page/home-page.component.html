@@ -1,0 +1,34 @@
+<app-top-bar></app-top-bar>
+<div class="homePage">
+  <app-side-bar-left></app-side-bar-left>
+  <div class="galleryContainer">
+    <ul class="inviteGallery">
+      <li class="savedInvite"
+          *ngFor="let invite of inviteService.savedInvites">
+        <app-crated-invite
+            [importedInvite]="invite"
+            (moreInfo)="openPopup($event)"
+            (remove)="onRemove(invite)"
+            (edit)="goToEdit($event)"
+            >
+        </app-crated-invite>
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="popup" *ngIf="selectedInvite" (click)="closePopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()"
+       [style.backgroundImage]="'url(' + selectedInvite.templateUrl + ')'">
+    <div class="popup-overlay">
+      <span class="close" (click)="closePopup()">&times;</span>
+      <h2>{{ selectedInvite.text }}</h2>
+      <p><strong>Lista de invitați:</strong></p>
+<ul class="invitee-list">
+  <li *ngFor="let invitee of selectedInvite.inviteList">
+    {{ invitee.name }} - {{ invitee.email }}
+  </li>
+</ul>
+      <p><strong>Data evenimentului:</strong> {{ selectedInvite.eventDate | date:'full' }}</p>
+    </div>
+  </div>
+

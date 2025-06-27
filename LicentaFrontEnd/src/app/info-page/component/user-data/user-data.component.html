@@ -1,0 +1,18 @@
+<ul class="contact-list">
+  <li class="contact-item"
+      *ngFor="let c of inviteService.currentInvite.inviteList; let i = index">
+
+    <span class="name">{{ c.name }}</span>
+    <span class="email">{{ c.email }}</span>
+  </li>
+</ul>
+
+<div class="insertContact">
+  <label class="label">Name:</label>
+  <input class="input" type="text" [(ngModel)]="name">
+
+  <label class="label">Email:</label>
+  <input class="input" type="email" [(ngModel)]="email">
+</div>
+
+<button class="addUserDataButton" (click)="addUserData()">Add Contact</button>

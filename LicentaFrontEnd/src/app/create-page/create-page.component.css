@@ -1,0 +1,59 @@
+/* Pagină principală: fundal și layout general */
+.createPage {
+  display: grid;
+  grid-template-areas:
+    "topbar topbar"
+    "sidebar content";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 70px auto;
+  height: 100vh;
+  background: linear-gradient(to bottom right, #ffd2c3, #d8f3f8);
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: none;
+}
+
+
+/* Top bar create */
+app-top-bar-create {
+  grid-area: topbar;
+  background-color: #f8d7d0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: black;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Sidebar pentru template-uri */
+app-side-bar-create {
+  grid-area: sidebar;
+  background: #f8d7d0;
+  padding: 1rem;
+  overflow-y: auto;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Conținutul principal (editorul de invitație) */
+app-invite-edit {
+  grid-area: content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  overflow: auto;
+}
+
+/* Preview-ul imaginii invitației */
+app-invite-edit .fullTemplate {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background-color: white;
+  padding: 1rem;
+}

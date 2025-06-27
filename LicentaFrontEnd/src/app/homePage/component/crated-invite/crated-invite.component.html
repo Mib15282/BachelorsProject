@@ -1,0 +1,30 @@
+<div class="cardContainer">
+  <div class="card">
+    <img [src]="importedInvite.templateUrl" class="chosenBackground" />
+    <div class="card-details">
+      <p class="text-title">{{ importedInvite.text }}</p>
+      <p class="invitedPerson">{{ importedInvite.inviteList.at(0)?.name }}</p>
+      <p class="text-body">{{ importedInvite.eventDate |date:'EEEE, dd MMM yyyy'}}</p>
+    </div>
+    <div class="buttonGroup">
+      <button class="card-button-moreInfo"
+        (click)="showDetails(); 
+        $event.stopPropagation()">
+          <img class="buttonIcon" src="assets\icons\about-us.png" 
+            alt=""></button>
+      <button class="card-button-edit"
+        (click)="editInvite($event);
+        $event.stopPropagation()">
+          <img class="buttonIcon" src="assets\icons\edit.png" >
+      </button>
+      <button class="card-button-remove" 
+        (click)="deleteInvite();
+        $event.stopPropagation()">
+          <img class="buttonIcon" src="assets\icons\delete.png" >
+      </button>
+    </div>
+  </div>
+   <p class="time-remaining">
+    {{ importedInvite.eventDate | timeRemaining }}
+  </p>
+</div>
