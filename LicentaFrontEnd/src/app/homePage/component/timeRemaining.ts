@@ -42,20 +42,31 @@ export class TimeRemainingPipe implements PipeTransform, OnDestroy {
     });
   }
 
-  private compute() {
-    const diff = this.target.getTime() - Date.now();
-    if (diff <= 0) {
-      this.display = 'Event started';
-      this.stopTimer();
-      return;
-    }
-    const s  = Math.floor( diff / 1000) % 60;
-    const m  = Math.floor( diff / 60000) % 60;
-    const h  = Math.floor( diff / 3_600_000) % 24;
-    const d  = Math.floor( diff / 86_400_000);
-
-    this.display = `${d}d ${h}h ${m}m ${s}s`;
+private compute() {
+  const diff = this.target.getTime() - Date.now();
+  if (diff <= 0) {
+    this.display = 'Event started';
+    this.stopTimer();
+    return;
   }
+
+  //  Constante de conversie (ms)
+  const MS    = 1_000;
+  const MIN   = 60 * MS;
+  const HOUR  = 60 * MIN;
+  const DAY   = 24 * HOUR;
+  const MONTH = 30 * DAY;
+
+  //  Calculul componentelor
+  const mo = Math.floor(diff / MONTH);
+  const d  = Math.floor((diff % MONTH) / DAY);
+  const h  = Math.floor((diff % DAY)   / HOUR);
+  const m  = Math.floor((diff % HOUR)  / MIN);
+  const s  = Math.floor((diff % MIN)   / MS);
+
+  //  Afișare
+  this.display = `${mo}mo ${d}d ${h}h ${m}m ${s}s`;
+}
 
   private stopTimer() {
     this.sub?.unsubscribe();

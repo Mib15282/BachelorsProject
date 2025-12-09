@@ -80,6 +80,11 @@
   border-radius: 20%;
   padding: 1% 5%;
 }
+.card-button-sendMail{
+  background-color: #ff7979;
+  border-radius: 20%;
+  padding: 1% 5%;
+}
 
 .buttonIcon{
   object-fit: fill;

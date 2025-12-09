@@ -7,7 +7,7 @@ import { routes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideHttpClient(withFetch()),  
+    provideHttpClient(),  
     provideRouter(routes)
   ]
 });

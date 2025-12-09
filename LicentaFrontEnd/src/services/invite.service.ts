@@ -22,6 +22,9 @@ export class InviteService {
     );
   }
 
+  sendEmail(id:number){
+    return this.http.post<void>(`${this.baseUrl}/${id}/send`, {});
+  }
   save(invite: InvitationData): Observable<InvitationData> {
 
     const { id, ...rest } = invite;

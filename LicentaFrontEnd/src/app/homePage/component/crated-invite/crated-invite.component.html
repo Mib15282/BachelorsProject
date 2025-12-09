@@ -3,7 +3,6 @@
     <img [src]="importedInvite.templateUrl" class="chosenBackground" />
     <div class="card-details">
       <p class="text-title">{{ importedInvite.text }}</p>
-      <p class="invitedPerson">{{ importedInvite.inviteList.at(0)?.name }}</p>
       <p class="text-body">{{ importedInvite.eventDate |date:'EEEE, dd MMM yyyy'}}</p>
     </div>
     <div class="buttonGroup">
@@ -22,6 +21,13 @@
         $event.stopPropagation()">
           <img class="buttonIcon" src="assets\icons\delete.png" >
       </button>
+      <button class="card-button-sendMail" 
+        (click)="onSendEmails(importedInvite.id!);
+        $event.stopPropagation()">
+          <img class="buttonIcon" src="assets\icons\email-1-svgrepo-com.svg" >
+      </button>
+
+
     </div>
   </div>
    <p class="time-remaining">

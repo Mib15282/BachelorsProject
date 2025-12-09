@@ -1,0 +1,25 @@
+<div class="invite-elegant-card">
+  <img
+    class="elegant-background"
+    [src]="invitationData?.templateUrl"
+    alt="Imagine fundal"
+  />
+
+  <div class="elegant-overlay"></div>
+
+  <div class="elegant-content">
+    <h1 class="elegant-title">Ești invitat!</h1>
+    <h2 class="elegant-id">Invitație #{{ invitationId }}</h2>
+    <p class="elegant-text">{{ invitationData?.text }}</p>
+    <p class="elegant-date">{{ invitationData?.eventDate | date: 'fullDate' }}</p>
+
+    <div class="elegant-guests">
+      <p>Invitați:</p>
+      <ul>
+        <li *ngFor="let user of invitationData?.inviteList">{{ user.name }}</li>
+      </ul>
+    </div>
+
+    <a routerLink="/" class="elegant-button">Înapoi</a>
+  </div>
+</div>
